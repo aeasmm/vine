@@ -28,15 +28,7 @@ body {
   font-family: system-ui,'Microsoft YaHei',sans-serif;
   font-size: 14px;
 }
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>
-  const allowedIds = [123456789, 987654321]; // Сюда впишите ID коллег
-  const user = window.Telegram.WebApp.initDataUnsafe?.user;
-  if (!user || !allowedIds.includes(user.id)) {
-    document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0d1117;color:#fff;font-family:sans-serif;"><h2>Доступ запрещен</h2></div>';
-    throw new Error('Unauthorized');
-  }
-</script>
+
     
 button { font: inherit; }
 .dashboard {
@@ -151,6 +143,15 @@ th { color: #98a6b8; position: sticky; top: 0; background: #151b23; }
 </style>
 </head>
 <body>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+  const allowedIds = [123456789, 987654321]; // Сюда впишите ID коллег
+  const user = window.Telegram.WebApp.initDataUnsafe?.user;
+  if (!user || !allowedIds.includes(user.id)) {
+    document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0d1117;color:#fff;font-family:sans-serif;"><h2>Доступ запрещен</h2></div>';
+    throw new Error('Unauthorized');
+  }
+</script>
   <main class="dashboard">
     <header class="dashboard-header">
       <h1 class="dashboard-title">数据分析大屏</h1>
